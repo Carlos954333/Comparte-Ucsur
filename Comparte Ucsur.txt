@@ -1,0 +1,588 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hablamos UCSUR - Comparte tus sentimientos</title>
+    <style>
+        :root {
+            --ucsur-blue: #0056a6;
+            --ucsur-light-blue: #4a90e2;
+            --ucsur-green: #00a859;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--ucsur-blue), var(--ucsur-light-blue));
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .title-container h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .title-container p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        .post-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .post-form h2 {
+            color: var(--ucsur-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mood-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mood-option {
+            padding: 8px 15px;
+            background-color: var(--light-gray);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .mood-option.selected {
+            background-color: var(--ucsur-light-blue);
+            color: white;
+            border-color: var(--ucsur-blue);
+        }
+        
+        .mood-option:hover {
+            background-color: var(--medium-gray);
+        }
+        
+        .btn {
+            background-color: var(--ucsur-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background-color: #008f4a;
+        }
+        
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .post {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--ucsur-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .post-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--ucsur-blue);
+        }
+        
+        .post-time {
+            font-size: 0.85rem;
+            color: #777;
+        }
+        
+        .post-content {
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .post-mood {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--light-gray);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 1rem;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .action-btn:hover {
+            color: var(--ucsur-blue);
+        }
+        
+        .comments-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .comment {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--ucsur-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .comment-content {
+            flex: 1;
+            background-color: var(--light-gray);
+            padding: 10px 15px;
+            border-radius: 15px;
+        }
+        
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        
+        .comment-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 20px;
+        }
+        
+        .comment-btn {
+            background-color: var(--ucsur-blue);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 15px;
+            cursor: pointer;
+        }
+        
+        .poll-section {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .poll-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .poll-option {
+            margin-bottom: 0.8rem;
+        }
+        
+        .poll-bar {
+            height: 8px;
+            background-color: var(--medium-gray);
+            border-radius: 4px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .poll-fill {
+            height: 100%;
+            background-color: var(--ucsur-blue);
+            border-radius: 4px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--ucsur-blue);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            .title-container h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <!-- Logo simulado de UCSUR -->
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2"/>
+                        <path d="M20 20 L40 20 L40 40 L20 40 Z" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M25 25 L35 35 M35 25 L25 35" stroke="white" stroke-width="2"/>
+                        <text x="30" y="52" text-anchor="middle" fill="white" font-size="10">UCSUR</text>
+                    </svg>
+                </div>
+                <div class="title-container">
+                    <h1>Hablamos UCSUR</h1>
+                    <p>Escribe y florece: una comunidad donde podrás compartir lo que sientes</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="post-form">
+            <h2>Comparte cómo te sientes hoy</h2>
+            <textarea placeholder="¿Qué tienes en mente? Comparte tus pensamientos, emociones o experiencias del día..."></textarea>
+            
+            <div class="mood-selector">
+                <div class="mood-option">😊 Feliz</div>
+                <div class="mood-option">😢 Triste</div>
+                <div class="mood-option">😠 Enojado/a</div>
+                <div class="mood-option">😰 Ansioso/a</div>
+                <div class="mood-option">😴 Cansado/a</div>
+                <div class="mood-option">😎 Tranquilo/a</div>
+                <div class="mood-option">🤔 Reflexivo/a</div>
+                <div class="mood-option">😍 Motivado/a</div>
+            </div>
+            
+            <button class="btn">Publicar anónimamente</button>
+        </div>
+
+        <div class="feed">
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">A</div>
+                    <div class="post-info">
+                        <div class="user-name">Anónimo</div>
+                        <div class="post-time">Hace 2 horas</div>
+                    </div>
+                </div>
+                <div class="post-mood">😰 Ansioso/a</div>
+                <div class="post-content">
+                    Hoy tuve mi primer examen parcial y no me fue tan bien como esperaba. Me siento un poco desanimado, pero sé que debo seguir adelante. ¿Alguien más se siente así después de un examen?
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 12</button>
+                    <button class="action-btn">💬 5</button>
+                    <button class="action-btn">🔄 Compartir</button>
+                </div>
+                
+                <div class="comments-section">
+                    <div class="comment">
+                        <div class="comment-avatar">E</div>
+                        <div class="comment-content">
+                            ¡Ánimo! A todos nos ha pasado. Lo importante es aprender de la experiencia y prepararse mejor para la próxima.
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-avatar">S</div>
+                        <div class="comment-content">
+                            Yo también me sentí así la semana pasada. Hablar con el profesor sobre mis dudas me ayudó mucho.
+                        </div>
+                    </div>
+                    <div class="comment-input">
+                        <input type="text" placeholder="Escribe un comentario...">
+                        <button class="comment-btn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">F</div>
+                    <div class="post-info">
+                        <div class="user-name">Anónimo</div>
+                        <div class="post-time">Ayer</div>
+                    </div>
+                </div>
+                <div class="post-mood">😊 Feliz</div>
+                <div class="post-content">
+                    ¡Finalmente terminé mi proyecto de investigación! Después de semanas de trabajo duro, siento una gran satisfacción. A veces el esfuerzo vale la pena. ¡No se rindan!
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 24</button>
+                    <button class="action-btn">💬 3</button>
+                    <button class="action-btn">🔄 Compartir</button>
+                </div>
+                
+                <div class="poll-section">
+                    <div class="poll-question">¿Cómo te sientes con tu carga académica este semestre?</div>
+                    <div class="poll-option">
+                        <div>Manejable</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="poll-option">
+                        <div>Un poco abrumado/a</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 35%"></div>
+                        </div>
+                    </div>
+                    <div class="poll-option">
+                        <div>Muy estresado/a</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">M</div>
+                    <div class="post-info">
+                        <div class="user-name">Anónimo</div>
+                        <div class="post-time">Hace 3 días</div>
+                    </div>
+                </div>
+                <div class="post-mood">🤔 Reflexivo/a</div>
+                <div class="post-content">
+                    Últimamente he estado pensando mucho en mi futuro profesional. A veces siento que no estoy tomando las decisiones correctas. ¿Alguien más tiene estas dudas existenciales sobre su carrera?
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 18</button>
+                    <button class="action-btn">💬 7</button>
+                    <button class="action-btn">🔄 Compartir</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">342</div>
+                        <div class="stat-label">Miembros</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">127</div>
+                        <div class="stat-label">Publicaciones</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">89%</div>
+                        <div class="stat-label">Se sienten mejor</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Hablamos UCSUR - Una plataforma segura para compartir emociones</p>
+        <p>Universidad Científica del Sur &copy; 2023 - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Selección de estados de ánimo
+        const moodOptions = document.querySelectorAll('.mood-option');
+        moodOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                moodOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+        
+        // Función para agregar un nuevo comentario
+        document.querySelectorAll('.comment-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const commentText = input.value.trim();
+                
+                if (commentText) {
+                    const commentsSection = this.closest('.comments-section');
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment';
+                    
+                    // Generar avatar aleatorio
+                    const randomLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                    
+                    newComment.innerHTML = `
+                        <div class="comment-avatar">${randomLetter}</div>
+                        <div class="comment-content">${commentText}</div>
+                    `;
+                    
+                    commentsSection.insertBefore(newComment, commentsSection.lastElementChild);
+                    input.value = '';
+                    
+                    // Actualizar contador de comentarios
+                    const commentCount = this.closest('.post').querySelector('.action-btn:nth-child(2)');
+                    const currentCount = parseInt(commentCount.textContent.match(/\d+/)[0]);
+                    commentCount.textContent = `💬 ${currentCount + 1}`;
+                }
+            });
+        });
+        
+        // Permitir enviar comentarios con Enter
+        document.querySelectorAll('.comment-input input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    this.nextElementSibling.click();
+                }
+            });
+        });
+        
+        // Función para publicar una nueva entrada
+        document.querySelector('.btn').addEventListener('click', function() {
+            const textarea = document.querySelector('.post-form textarea');
+            const selectedMood = document.querySelector('.mood-option.selected');
+            const postContent = textarea.value.trim();
+            
+            if (postContent && selectedMood) {
+                // Crear nuevo post
+                const feed = document.querySelector('.feed');
+                const newPost = document.createElement('div');
+                newPost.className = 'post';
+                
+                // Generar avatar aleatorio
+                const randomLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                
+                newPost.innerHTML = `
+                    <div class="p
